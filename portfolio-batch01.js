@@ -11,6 +11,104 @@ const batch01Images = [
   {name:"Brewelle",subtitle:"Premium Cold Coffee · Launch Poster",file:"brewelle-cold-coffee.webp",category:"Beverage"},
   {name:"CRUNOVA",subtitle:"Extra-Crunchy Potato Chips · Conceptual Advertising",file:"crunova-chips.webp",category:"Food & Beverage"}
 ];
+const extraImages = [
+  {
+    "name": "Creative Exploration",
+    "subtitle": "Independent concept campaign",
+    "file": "ChatGPT Image Dec 1, 2026, 02_11_33 PM.png",
+    "category": "Campaign imagery"
+  },
+  {
+    "name": "Creative Exploration",
+    "subtitle": "Independent concept campaign",
+    "file": "ChatGPT Image Dec 1, 2026, 02_12_17 PM.png",
+    "category": "Campaign imagery"
+  },
+  {
+    "name": "Creative Exploration",
+    "subtitle": "Independent concept campaign",
+    "file": "ChatGPT Image Dec 1, 2026, 02_13_31 PM.png",
+    "category": "Campaign imagery"
+  },
+  {
+    "name": "Creative Exploration",
+    "subtitle": "Independent concept campaign",
+    "file": "ChatGPT Image Dec 1, 2026, 02_13_47 PM.png",
+    "category": "Campaign imagery"
+  },
+  {
+    "name": "Creative Exploration",
+    "subtitle": "Independent concept campaign",
+    "file": "ChatGPT Image Dec 1, 2026, 02_14_18 PM.png",
+    "category": "Campaign imagery"
+  },
+  {
+    "name": "Creative Exploration",
+    "subtitle": "Independent concept campaign",
+    "file": "ChatGPT Image Dec 1, 2026, 02_14_53 PM.png",
+    "category": "Campaign imagery"
+  },
+  {
+    "name": "Creative Exploration",
+    "subtitle": "Independent concept campaign",
+    "file": "ChatGPT Image Dec 1, 2026, 02_15_11 PM.png",
+    "category": "Campaign imagery"
+  },
+  {
+    "name": "Creative Exploration",
+    "subtitle": "Independent concept campaign",
+    "file": "ChatGPT Image Dec 1, 2026, 02_15_37 PM.png",
+    "category": "Campaign imagery"
+  },
+  {
+    "name": "Creative Exploration",
+    "subtitle": "Independent concept campaign",
+    "file": "ChatGPT Image Dec 1, 2026, 02_15_45 PM.png",
+    "category": "Campaign imagery"
+  },
+  {
+    "name": "Creative Exploration",
+    "subtitle": "Independent concept campaign",
+    "file": "ChatGPT Image Dec 1, 2026, 02_15_55 PM.png",
+    "category": "Campaign imagery"
+  },
+  {
+    "name": "Creative Exploration",
+    "subtitle": "Independent concept campaign",
+    "file": "ChatGPT Image Dec 1, 2026, 02_16_17 PM.png",
+    "category": "Campaign imagery"
+  },
+  {
+    "name": "Creative Exploration",
+    "subtitle": "Independent concept campaign",
+    "file": "ChatGPT Image Dec 1, 2026, 02_16_32 PM.png",
+    "category": "Campaign imagery"
+  },
+  {
+    "name": "Creative Exploration",
+    "subtitle": "Independent concept campaign",
+    "file": "ChatGPT Image Dec 1, 2026, 02_17_01 PM.png",
+    "category": "Campaign imagery"
+  },
+  {
+    "name": "Creative Exploration",
+    "subtitle": "Independent concept campaign",
+    "file": "ChatGPT Image Dec 1, 2026, 02_17_14 PM.png",
+    "category": "Campaign imagery"
+  },
+  {
+    "name": "Creative Exploration",
+    "subtitle": "Independent concept campaign",
+    "file": "ChatGPT Image Dec 1, 2026, 02_17_30 PM.png",
+    "category": "Campaign imagery"
+  },
+  {
+    "name": "Creative Exploration",
+    "subtitle": "Independent concept campaign",
+    "file": "ChatGPT Image Dec 1, 2026, 02_18_05 PM.png",
+    "category": "Campaign imagery"
+  }
+];
 const batch01Videos = [
   {name:"VELORA — A Masterpiece in Every Stroke",subtitle:"Luxury beauty commercial · 20 seconds · 9:16",file:"velora-beauty.mp4",poster:"assets/velora-lipstick.webp"}
 ];
@@ -41,10 +139,11 @@ function updateMarquee(items){
 }
 if(imageHost){
   const loaded=[];
-  batch01Images.forEach(item=>{
-    const src="assets/"+item.file;
+  const allImages=[...batch01Images,...extraImages];
+  allImages.forEach(item=>{
+    const src="assets/"+encodeURIComponent(item.file);
     const probe=new Image();
-    probe.onload=()=>{const card=batchImage(item,src);card.dataset.rank=String(batch01Images.indexOf(item));imageHost.append(card);imageHost.replaceChildren(...Array.from(imageHost.children).sort((a,b)=>Number(a.dataset.rank)-Number(b.dataset.rank)));loaded.push({...item,src});loaded.sort((a,b)=>batch01Images.findIndex(x=>x.file===a.file)-batch01Images.findIndex(x=>x.file===b.file));if(galleryMissing)galleryMissing.hidden=true;updateMarquee(loaded);};
+    probe.onload=()=>{const card=batchImage(item,src);card.dataset.rank=String(allImages.indexOf(item));imageHost.append(card);imageHost.replaceChildren(...Array.from(imageHost.children).sort((a,b)=>Number(a.dataset.rank)-Number(b.dataset.rank)));loaded.push({...item,src});loaded.sort((a,b)=>allImages.findIndex(x=>x.file===a.file)-allImages.findIndex(x=>x.file===b.file));if(galleryMissing)galleryMissing.hidden=true;updateMarquee(loaded);};
     probe.onerror=()=>{}; // Never show broken images or substitute another brand.
     probe.src=src;
   });
