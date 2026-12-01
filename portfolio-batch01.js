@@ -44,7 +44,7 @@ if(imageHost){
   batch01Images.forEach(item=>{
     const src="assets/portfolio/"+item.file;
     const probe=new Image();
-    probe.onload=()=>{imageHost.append(batchImage(item,src));loaded.push({...item,src});if(galleryMissing)galleryMissing.hidden=true;updateMarquee(loaded);};
+    probe.onload=()=>{const card=batchImage(item,src);card.dataset.rank=String(batch01Images.indexOf(item));imageHost.append(card);imageHost.replaceChildren(...Array.from(imageHost.children).sort((a,b)=>Number(a.dataset.rank)-Number(b.dataset.rank)));loaded.push({...item,src});loaded.sort((a,b)=>batch01Images.findIndex(x=>x.file===a.file)-batch01Images.findIndex(x=>x.file===b.file));if(galleryMissing)galleryMissing.hidden=true;updateMarquee(loaded);};
     probe.onerror=()=>{}; // Never show broken images or substitute another brand.
     probe.src=src;
   });
