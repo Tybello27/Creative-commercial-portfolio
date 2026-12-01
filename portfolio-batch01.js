@@ -1,4 +1,4 @@
-// Batch 01: original user-selected assets. Files are expected in assets/portfolio/ and videos/.
+// Batch 01: original user-selected assets. Files are expected in assets/ and videos/.
 // Cards are only rendered after the original media is available; no substitutes or broken placeholders.
 const batch01Images = [
   {name:"MELTÉA",subtitle:"Fine Chocolate · Conceptual Product Photography",file:"meltea-chocolate.webp",category:"Food & Beverage"},
@@ -12,7 +12,7 @@ const batch01Images = [
   {name:"CRUNOVA",subtitle:"Extra-Crunchy Potato Chips · Conceptual Advertising",file:"crunova-chips.webp",category:"Food & Beverage"}
 ];
 const batch01Videos = [
-  {name:"VELORA — A Masterpiece in Every Stroke",subtitle:"Luxury beauty commercial · 20 seconds · 9:16",file:"velora-beauty.mp4",poster:"assets/portfolio/velora-lipstick.webp"}
+  {name:"VELORA — A Masterpiece in Every Stroke",subtitle:"Luxury beauty commercial · 20 seconds · 9:16",file:"velora-beauty.mp4",poster:"assets/velora-lipstick.webp"}
 ];
 const imageHost=document.getElementById("batch-images");
 const videoHost=document.getElementById("batch-videos");
@@ -42,7 +42,7 @@ function updateMarquee(items){
 if(imageHost){
   const loaded=[];
   batch01Images.forEach(item=>{
-    const src="assets/portfolio/"+item.file;
+    const src="assets/"+item.file;
     const probe=new Image();
     probe.onload=()=>{const card=batchImage(item,src);card.dataset.rank=String(batch01Images.indexOf(item));imageHost.append(card);imageHost.replaceChildren(...Array.from(imageHost.children).sort((a,b)=>Number(a.dataset.rank)-Number(b.dataset.rank)));loaded.push({...item,src});loaded.sort((a,b)=>batch01Images.findIndex(x=>x.file===a.file)-batch01Images.findIndex(x=>x.file===b.file));if(galleryMissing)galleryMissing.hidden=true;updateMarquee(loaded);};
     probe.onerror=()=>{}; // Never show broken images or substitute another brand.
@@ -51,14 +51,14 @@ if(imageHost){
 }
 if(videoHost){
   batch01Videos.forEach(item=>{
-    const v=document.createElement("video");v.preload="metadata";v.src="videos/"+item.file;v.playsInline=true;
+    const v=document.createElement("video");v.preload="metadata";v.muted=true;v.defaultMuted=true;v.autoplay=true;v.loop=true;v.playsInline=true;v.setAttribute("muted","");v.setAttribute("playsinline","");v.src="videos/"+item.file;
     v.onloadedmetadata=()=>{
       const card=document.createElement("article");card.className="batch-card batch-video";
-      v.controls=true;v.preload="none";v.poster=item.poster;v.setAttribute("aria-label",item.name);
+      v.controls=true;v.preload="auto";v.poster=item.poster;v.setAttribute("aria-label",item.name);
       const cap=document.createElement("div");cap.className="batch-caption";
       const h=document.createElement("h4");h.textContent=item.name;
       const p=document.createElement("p");p.textContent=item.subtitle+" · Independent concept campaign";
-      cap.append(h,p);card.append(v,cap);videoHost.append(card);if(filmMissing)filmMissing.hidden=true;
+      cap.append(h,p);card.append(v,cap);videoHost.append(card);const visibility=new IntersectionObserver(entries=>{for(const entry of entries){if(entry.isIntersecting){v.play().catch(()=>{});}else{v.pause();}}},{threshold:0.25});visibility.observe(v);if(filmMissing)filmMissing.hidden=true;
     };
     v.onerror=()=>{};
   });
