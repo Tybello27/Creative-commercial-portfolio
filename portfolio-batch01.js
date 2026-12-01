@@ -112,6 +112,7 @@ const extraImages = [
 const batch01Videos = [
   {name:"VELORA — A Masterpiece in Every Stroke",subtitle:"Luxury beauty commercial · 20 seconds · 9:16",file:"velora-beauty.mp4",poster:"assets/velora-lipstick.webp"}
 ];
+const extraVideos = [{"file":"Create_luxury_product_ads_video_120f064d.mp4","name":"Commercial Film 02","subtitle":"Product commercial"},{"file":"Create_product_ad_video_fe5a274b.mp4","name":"Commercial Film 03","subtitle":"Product commercial"},{"file":"Creating_luxury_product_ad_story…_85768222.mp4","name":"Commercial Film 04","subtitle":"Product commercial"},{"file":"Creating_product_ad_video_92468c96.mp4","name":"Commercial Film 05","subtitle":"Product commercial"}];
 const imageHost=document.getElementById("batch-images");
 const videoHost=document.getElementById("batch-videos");
 const loopHost=document.getElementById("image-marquee-track");
@@ -149,11 +150,11 @@ if(imageHost){
   });
 }
 if(videoHost){
-  batch01Videos.forEach(item=>{
-    const v=document.createElement("video");v.preload="metadata";v.muted=true;v.defaultMuted=true;v.autoplay=true;v.loop=true;v.playsInline=true;v.setAttribute("muted","");v.setAttribute("playsinline","");v.src="videos/"+item.file;
+  [...batch01Videos,...extraVideos.filter(x=>!batch01Videos.some(y=>y.file===x.file))].forEach(item=>{
+    const v=document.createElement("video");v.preload="metadata";v.muted=true;v.defaultMuted=true;v.autoplay=true;v.loop=true;v.playsInline=true;v.setAttribute("muted","");v.setAttribute("playsinline","");v.src="videos/"+encodeURIComponent(item.file);
     v.onloadedmetadata=()=>{
       const card=document.createElement("article");card.className="batch-card batch-video";
-      v.controls=true;v.preload="auto";v.poster=item.poster;v.setAttribute("aria-label",item.name);
+      v.controls=true;v.preload="auto";if(item.poster)v.poster=item.poster;v.setAttribute("aria-label",item.name);
       const cap=document.createElement("div");cap.className="batch-caption";
       const h=document.createElement("h4");h.textContent=item.name;
       const p=document.createElement("p");p.textContent=item.subtitle+" · Independent concept campaign";
